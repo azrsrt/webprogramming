@@ -22,6 +22,37 @@ body {
     user-select: none;
 }
 
-.card.flipped {
-    background-color: #28a745;
+.card {
+    width: 100px;
+    height: 100px;
+    background-color: #007bff; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 8px;
+    user-select: none;
 }
+
+/* colours for different words when flipped */
+.card.meow-color {
+    background-color: #9777d4;  /* Purple */
+}
+
+.card.woof-color {
+    background-color: #364b6b;  /* Blue */
+}
+
+.card.quack-color {
+    background-color: #39584a;  /* Green */
+}
+
+.card.peep-color {
+    background-color: #a13e48;  /* Red */
+}
+
+/*.card.flipped {
+    background-color: #28a745;
+}*/

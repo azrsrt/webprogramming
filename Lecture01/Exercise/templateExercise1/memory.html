@@ -7,15 +7,316 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
+
+
 <body>
     <div class="container">
         <h1 class="text-center my-4">Memory Game</h1>
         <div id="game-board" class="row justify-content-center">
             <!-- Card elements will go here -->
+            <!-- TASK 1 -->
+            <div class="card" id="card1" onclick="flipCard('card1')">?</div>
+            <div class="card" id="card2" onclick="flipCard('card2')">?</div>
+            <div class="card" id="card3" onclick="flipCard('card3')">?</div>
+            <div class="card" id="card4" onclick="flipCard('card4')">?</div>
+            <div class="card" id="card5" onclick="flipCard('card5')">?</div>
+            <div class="card" id="card6" onclick="flipCard('card6')">?</div>
+            <div class="card" id="card7" onclick="flipCard('card7')">?</div>
+            <div class="card" id="card8" onclick="flipCard('card8')">?</div>
         </div>
+
+        <!-- TASK 5 game completion (win message) -->
+        <div class="row justify-content-center mt-4">
+            <div id="winMessage" class="text-center"></div>
+        </div>
+
+        <!-- move counter -->
+        <div class="row justify-content-center mt-3">
+            <div class="col-auto">
+                <p id="moveDisplay">Moves: 0</p>
+            </div>
+        </div>
+
+        <!-- stopwatch/timer display -->
+        <div class="row justify-content-center mt-2">
+            <div class="col-auto">
+                <p id="timerDisplay">Time: 0s</p>
+            </div>
+        </div>
+
+        <!-- TASK 5 game completion (reset button) -->
+        <div class="row justify-content-center mt-3">
+            <div class="col-auto">
+                <button class="btn btn-primary" onclick="resetGame()">New Game</button>
+            </div>
+        </div>
+
     </div>
     <script>
         // Place script code here
+        // TASK 1: card symbols storage
+        let cardSymbols = {
+            card1: 'Meow', card2: 'Meow',
+            card3: 'Woof', card4: 'Woof',
+            card5: 'Quack', card6: 'Quack',
+            card7: 'Peep', card8: 'Peep'
+        };
+
+        // TASK 3: card flip logic (track flipped cards, only two at a time)
+        let flippedCard1 = null;
+        let flippedCard2 = null;
+
+        // TASK 4: match checking (prevents clicks during delay)
+        let waiting = false;
+
+        // TASK 4: match checking (track which cards have been matched)
+        let matchedCards ={
+            card1: false, card2: false,
+            card3: false, card4: false,
+            card5: false, card6: false,
+            card7: false, card8: false,
+        }
+
+        let moveCounter = 0;
+
+        let startTime = null;
+        let timerInterval = null;
+        let timerRunning = false;
+        let elapsedSeconds = 0;
+
+        // TASK 2 & 3: onclick handling & cardflip logic
+        function flipCard(cardId) {
+            console.log('Card clicked:', cardId);       //debugging   
+
+            if (waiting){
+                return;
+            }
+
+            let card = document.getElementById(cardId);
+
+            if (!timerRunning && card.textContent === '?' && !matchedCards[cardId]) {       //timer direkt beim ersten clicken starten
+                startTimer();
+            }
+
+            if(card.textContent !== '?' || matchedCards[cardId]) {
+                console.log('Card already flipped or matched'); //debug -> card cant be flipped
+                return;
+            }
+            if(flippedCard1 !== null && flippedCard2 !== null){
+                return;
+            }
+
+            card.textContent = cardSymbols[cardId];
+
+            let word = cardSymbols[cardId];
+
+            if (word === 'Meow') {
+                card.classList.add('meow-color');
+            } else if (word === 'Woof') {
+                card.classList.add('woof-color');
+            } else if (word === 'Quack') {
+                card.classList.add('quack-color');
+            } else if (word === 'Peep') {
+                card.classList.add('peep-color');
+            }
+
+            if(flippedCard1 === null){
+                flippedCard1 = cardId;
+            } else if (flippedCard2 === null && flippedCard1 !== cardId) {
+                flippedCard2 = cardId;
+
+                moveCounter++;      //increment move counter
+                document.getElementById('moveDisplay').textContent = 'Moves: ' + moveCounter;
+
+                checkMatch();
+            }
+
+        }
+
+        // TASK 4: match checking 
+        function checkMatch() {
+            console.log('Checking match between:', flippedCard1, 'and', flippedCard2);      //debug
+
+            let symbol1 = cardSymbols[flippedCard1];
+            let symbol2 = cardSymbols[flippedCard2];
+
+            console.log('Symbols:', symbol1, 'and', symbol2);  //debug
+
+            if (symbol1 === symbol2){
+                matchedCards[flippedCard1] = true; //match = they stay flipped
+                matchedCards[flippedCard2] = true;
+
+                checkGameComplete();
+
+                flippedCard1 = null;
+                flippedCard2 = null;
+
+                //add pair-specific colours
+                if (symbol1 === 'Meow') {
+                    document.getElementById(flippedCard1).classList.add('meow-pair');
+                    document.getElementById(flippedCard2).classList.add('meow-pair');
+                } else if (symbol1 === 'Woof') {
+                    document.getElementById(flippedCard1).classList.add('woof-pair');
+                    document.getElementById(flippedCard2).classList.add('woof-pair');
+                } else if (symbol1 === 'Quack') {
+                    document.getElementById(flippedCard1).classList.add('quack-pair');
+                    document.getElementById(flippedCard2).classList.add('quack-pair');
+                } else if (symbol1 === 'Peep') {
+                    document.getElementById(flippedCard1).classList.add('peep-pair');
+                    document.getElementById(flippedCard2).classList.add('peep-pair');
+                }
+
+            } else {
+                console.log('No match - waiting 1 second');  //debug
+                waiting = true;     //no match = wait and flip back
+
+                setTimeout(function() {
+                    console.log('Flipping cards back');  //debug
+
+                    let card1 = document.getElementById(flippedCard1);  //get the two cards
+                    let card2 = document.getElementById(flippedCard2);
+
+                    card1.textContent = '?';        //flip them back
+                    card2.textContent = '?';
+
+                    card1.classList.remove('meow-color', 'woof-color', 'quack-color', 'peep-color');
+                    card2.classList.remove('meow-color', 'woof-color', 'quack-color', 'peep-color');
+
+                    flippedCard1 = null;
+                    flippedCard2 = null;
+                    waiting = false;
+                }, 1000); //warte 1 sek
+            }
+        }
+
+        // TASK 5: game completion
+        function checkGameComplete() {
+            if (matchedCards.card1 && matchedCards.card2 &&
+                matchedCards.card3 && matchedCards.card4 &&
+                matchedCards.card5 && matchedCards.card6 &&
+                matchedCards.card7 && matchedCards.card8) {
+
+                stopTimer();
+
+                console.log('Game complete! Moves:', moveCounter, 'Time:', elapsedSeconds);
+
+                let message = '<h2 style="color: #28a745; font-weight: bold;"> Congratulations! You found all pairs! </h2>';
+                message += '<p>Click "New Game" to play again!</p>';  //um anzuregen nochal zu spielen
+
+                document.getElementById('winMessage').innerHTML = message;
+        
+                console.log('Message displayed:', message);
+            }
+        }
+
+        //TASK 5: game completion (reset function)
+        function resetGame(){
+
+            let symbols = ['Meow', 'Meow', 'Woof', 'Woof', 'Quack', 'Quack', 'Peep', 'Peep'];       //shuffle cards for new game
+
+            shuffle(symbols);
+
+            console.log('Shuffled cards:', symbols);
+
+            cardSymbols.card1 = symbols[0];
+            cardSymbols.card2 = symbols[1];
+            cardSymbols.card3 = symbols[2];
+            cardSymbols.card4 = symbols[3];
+            cardSymbols.card5 = symbols[4];
+            cardSymbols.card6 = symbols[5];
+            cardSymbols.card7 = symbols[6];
+            cardSymbols.card8 = symbols[7];
+
+            document.getElementById('card1').textContent = '?';     //reset all cards to '?'
+            document.getElementById('card2').textContent = '?';
+            document.getElementById('card3').textContent = '?';
+            document.getElementById('card4').textContent = '?';
+            document.getElementById('card5').textContent = '?';
+            document.getElementById('card6').textContent = '?';
+            document.getElementById('card7').textContent = '?';
+            document.getElementById('card8').textContent = '?';
+
+            document.getElementById('card1').classList.remove('flipped');   //remove flipped cards
+            document.getElementById('card2').classList.remove('flipped');
+            document.getElementById('card3').classList.remove('flipped');
+            document.getElementById('card4').classList.remove('flipped');
+            document.getElementById('card5').classList.remove('flipped');
+            document.getElementById('card6').classList.remove('flipped');
+            document.getElementById('card7').classList.remove('flipped');
+            document.getElementById('card8').classList.remove('flipped');
+
+            //remove all pair colour classes
+            //**Visual Feedback**: Change colors for matched pairs.
+            document.getElementById('card1').classList.remove('meow-color', 'woof-color', 'quack-color', 'peep-color');
+            document.getElementById('card2').classList.remove('meow-color', 'woof-color', 'quack-color', 'peep-color');
+            document.getElementById('card3').classList.remove('meow-color', 'woof-color', 'quack-color', 'peep-color');
+            document.getElementById('card4').classList.remove('meow-color', 'woof-color', 'quack-color', 'peep-color');
+            document.getElementById('card5').classList.remove('meow-color', 'woof-color', 'quack-color', 'peep-color');
+            document.getElementById('card6').classList.remove('meow-color', 'woof-color', 'quack-color', 'peep-color');
+            document.getElementById('card7').classList.remove('meow-color', 'woof-color', 'quack-color', 'peep-color');
+            document.getElementById('card8').classList.remove('meow-color', 'woof-color', 'quack-color', 'peep-color');
+            
+            
+            flippedCard1 = null;        //resetting all var here
+            flippedCard2 = null;
+            waiting = false;
+
+            matchedCards = {
+                card1: false, card2: false,
+                card3: false, card4: false,
+                card5: false, card6: false,
+                card7: false, card8: false,
+            };
+
+            moveCounter = 0;        //move counter reset
+            document.getElementById('moveDisplay').textContent = 'Moves: 0';
+
+            resetTimer();
+
+            document.getElementById('winMessage').innerHTML = '';
+            
+        }
+
+        // helper function von der pdf 
+        function shuffle(array) {
+            array.sort(() => Math.random() - 0.5);
+            return array;
+        }
+
+        window.onload = function() {
+            resetGame();
+        };
+
+        // timer functions --> **Game Timer**: Measure the time taken to complete the game.
+        function startTimer() {
+            if (!timerRunning) {
+                timerRunning = true;
+                startTime = Date.now() - (elapsedSeconds * 1000);
+                
+                timerInterval = setInterval(function() {
+                    let currentTime = Math.floor((Date.now() - startTime) / 1000);
+                    document.getElementById('timerDisplay').textContent = 'Time: ' + currentTime + 's';
+                }, 100);
+            }
+        }
+
+        function stopTimer() {
+            if (timerRunning) {
+                timerRunning = false;
+                clearInterval(timerInterval);
+                
+                // berechne final elapsed time
+                elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+            }
+        }
+
+        function resetTimer() {
+            stopTimer();
+            elapsedSeconds = 0;
+            document.getElementById('timerDisplay').textContent = 'Time: 0s';
+            timerRunning = false;
+            startTime = null;
+        }
     </script>
 </body>
 </html>
