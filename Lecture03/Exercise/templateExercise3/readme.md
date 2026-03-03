@@ -10,22 +10,22 @@ Successfully completing this exercise will earn **4 points**.
 ## **Task Description**
 
 ### **Task 1: Card Data Setup (1 Point)**
-- Define an array containing card symbols (e.g., emojis or numbers) with matching pairs.
-- Ensure that all cards have a corresponding match.
+- Define an array containing card symbols (e.g., emojis or numbers) with matching pairs.       X
+- Ensure that all cards have a corresponding match.                                            X
 
 ### **Task 2: Shuffling and Rendering the Cards (1 Point)**
-- Implement a shuffle function that randomizes the card order before the game starts.
-- Use JavaScript to generate and display the cards dynamically instead of hardcoding them in HTML.
+- Implement a shuffle function that randomizes the card order before the game starts.               X
+- Use JavaScript to generate and display the cards dynamically instead of hardcoding them in HTML.  X
 
 ### **Task 3: Implementing Flip Logic (1 Point)**
-- Track flipped cards using an array.
-- Ensure that only two cards can be flipped at a time.
-- If two flipped cards match, keep them visible; otherwise, flip them back after a short delay.
+- Track flipped cards using an array.                                                           X
+- Ensure that only two cards can be flipped at a time.                                          X
+- If two flipped cards match, keep them visible; otherwise, flip them back after a short delay. X
 
 ### **Task 4: Game Completion and Reset (1 Point)**
-- Track the number of matched pairs.
-- Display a message when all pairs have been successfully matched.
-- Implement a reset function that reshuffles the cards and resets the game state.
+- Track the number of matched pairs.                                                X   
+- Display a message when all pairs have been successfully matched.                  X
+- Implement a reset function that reshuffles the cards and resets the game state.   X
 
 ---
 

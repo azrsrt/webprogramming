@@ -25,3 +25,11 @@ body {
 .card.flipped {
     background-color: #28a745;
 }
+
+.container {
+    text-align: center;
+}
+
+#resetButton {
+    margin: 20px auto;
+}
