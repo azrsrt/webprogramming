@@ -10,27 +10,158 @@
 <body>
     <div class="container text-center my-5">
         <h1>Virtual Piano</h1>
-        <p>Press the following keys to play the notes:</p>
-        <ul class="list-inline">
-            <li class="list-inline-item"><strong>A</strong> - C</li>
-            <li class="list-inline-item"><strong>S</strong> - D</li>
-            <li class="list-inline-item"><strong>D</strong> - E</li>
-            <li class="list-inline-item"><strong>F</strong> - F</li>
-            <li class="list-inline-item"><strong>G</strong> - G</li>
-            <li class="list-inline-item"><strong>H</strong> - A</li>
-            <li class="list-inline-item"><strong>J</strong> - B</li>
-        </ul>
-        <div id="piano" class="d-flex justify-content-center">
+        <p>Press the following keys or use your keyboard to play the notes:</p>
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <ul class="list-inline text-center">
+                        <li class="list-inline-item"><strong>A</strong> - C</li>
+                        <li class="list-inline-item"><strong>S</strong> - D</li>
+                        <li class="list-inline-item"><strong>D</strong> - E</li>
+                        <li class="list-inline-item"><strong>F</strong> - F</li>
+                        <li class="list-inline-item"><strong>G</strong> - G</li>
+                        <li class="list-inline-item"><strong>H</strong> - A</li>
+                        <li class="list-inline-item"><strong>J</strong> - B</li>
+                    </ul>
+                    <ul class="list-inline text-center">
+                        <li class="list-inline-item"><strong>1</strong> - A4</li>
+                        <li class="list-inline-item"><strong>2</strong> - D5</li>
+                        <li class="list-inline-item"><strong>3</strong> - F4</li>
+                        <li class="list-inline-item"><strong>4</strong> - G4</li>
+                        <li class="list-inline-item"><strong>5</strong> - C5</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div id="piano" class="d-flex justify-content-center">
             <!-- Piano keys with IDs for JavaScript interaction -->
-            <div class="key" id="keyC">C</div>
-            <div class="key" id="keyD">D</div>
-            <div class="key" id="keyE">E</div>
-            <div class="key" id="keyF">F</div>
-            <div class="key" id="keyG">G</div>
-            <div class="key" id="keyA">A</div>
-            <div class="key" id="keyB">B</div>
-        </div>
+
+                <div class="piano-section">
+                    <div class="piano-container">
+                        <!-- white keys -->
+                        <div class="white-keys">
+                            <div class="white-key" id="keyC">C</div>
+                            <div class="white-key" id="keyD">D</div>
+                            <div class="white-key" id="keyE">E</div>
+                            <div class="white-key" id="keyF">F</div>
+                            <div class="white-key" id="keyG">G</div>
+                            <div class="white-key" id="keyA">A</div>
+                            <div class="white-key" id="keyB">B</div>
+                        </div>
+                    
+                        <!-- black -->
+                        <div class="black-keys">
+                            <div class="black-key" id="keyA4"></div>
+                            <div class="black-key" id="keyD5"></div>
+                            <div class="black-key" id="keyF4"></div>
+                            <div class="black-key" id="keyG4"></div>
+                            <div class="black-key" id="keyC5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
     </div>
-    <script src="script.js"></script>
+
+    <script>
+
+        function playSound(note){
+            let audio = new Audio('sounds/' + note + '.mp3');
+            audio.play();
+        }
+
+        let keyC = document.getElementById('keyC');             //findet element von id
+        let keyD = document.getElementById('keyD');
+        let keyE = document.getElementById('keyE');
+        let keyF = document.getElementById('keyF');
+        let keyG = document.getElementById('keyG');
+        let keyA = document.getElementById('keyA');
+        let keyB = document.getElementById('keyB');
+
+        let keyA4 = document.getElementById('keyA4');
+        let keyD5 = document.getElementById('keyD5');
+        let keyF4 = document.getElementById('keyF4');
+        let keyG4 = document.getElementById('keyG4');
+        let keyC5 = document.getElementById('keyC5');
+        
+
+        keyC.addEventListener('click', function(){
+            playSound('C');
+        });
+        keyD.addEventListener('click', function(){
+            playSound('D');
+        });
+        keyE.addEventListener('click', function(){
+            playSound('E');
+        });
+        keyF.addEventListener('click', function(){
+            playSound('F');
+        });
+        keyG.addEventListener('click', function(){
+            playSound('G');
+        });
+        keyA.addEventListener('click', function(){
+            playSound('A');
+        });
+        keyB.addEventListener('click', function(){
+            playSound('B');
+        });
+
+        keyA4.addEventListener('click', function(){
+            playSound('A4');
+        });
+        keyD5.addEventListener('click', function(){
+            playSound('D5');
+        });
+        keyF4.addEventListener('click', function(){
+            playSound('F4');
+        });
+        keyG4.addEventListener('click', function(){
+            playSound('G4');
+        });
+        keyC5.addEventListener('click', function(){
+            playSound('C5');
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'a') {
+                playSound('C');
+            }
+            else if (event.key === 's') {
+                playSound('D'); 
+            }
+            else if (event.key === 'd') {
+                playSound('E');
+            }
+            else if (event.key === 'f') {
+                playSound('F');
+            }
+            else if (event.key === 'g') {
+                playSound('G');
+            }
+            else if (event.key === 'h') {
+                playSound('A');
+            }
+            else if (event.key === 'j') {
+                playSound('B');
+            }
+
+            else if (event.key === '1') {
+                playSound('A4');
+            }
+            else if (event.key === '2') {
+                playSound('D5');
+            }
+            else if (event.key === '3') {
+                playSound('F4');
+            }
+            else if (event.key === '4') {
+                playSound('G4');
+            }
+            else if (event.key === '5') {
+                playSound('C5');
+            }
+            
+        });
+
+    </script>
 </body>
 </html>
